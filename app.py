@@ -1,6 +1,31 @@
 from pathlib import Path
 from folium.plugins import HeatMap
 import streamlit as st
+st.set_page_config(
+    page_title="CityTwin",
+    layout="wide"
+)
+ 
+# FIX FADED TEXT
+st.markdown("""
+<style>
+.platform-card h2,
+.platform-card h3 {
+    color: #174D3A !important;
+    opacity: 1 !important;
+}
+ 
+.platform-card p {
+    color: #374151 !important;
+    opacity: 1 !important;
+}
+ 
+.platform-card {
+    opacity: 1 !important;
+    filter: none !important;
+}
+</style>
+""", unsafe_allow_html=True)
 import pandas as pd
 import folium
 from streamlit_folium import st_folium
