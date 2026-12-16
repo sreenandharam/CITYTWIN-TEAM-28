@@ -30,186 +30,81 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Main application background */
-.stApp {
-    background: #F5F8F5;
+/* MAIN WEBSITE TEXT */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    color: #26352B !important;
 }
 
-/* Improve text rendering */
-html, body, [data-testid="stApp"] {
-    -webkit-font-smoothing: antialiased !important;
-    -moz-osx-font-smoothing: grayscale !important;
-    text-rendering: optimizeLegibility !important;
+/* ALL NORMAL TEXT */
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown span,
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: #26352B !important;
+    opacity: 1 !important;
 }
 
-/* General headings */
-h1, h2, h3, h4 {
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
     color: #174D35 !important;
     opacity: 1 !important;
     text-shadow: none !important;
-    filter: none !important;
 }
 
-/* General paragraph and markdown text */
-p, li, label,
-[data-testid="stMarkdownContainer"] {
+/* WIDGET LABELS AND TEXT */
+label,
+[data-testid="stWidgetLabel"],
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+.stCaption {
+    color: #26352B !important;
     opacity: 1 !important;
-    text-shadow: none !important;
-    filter: none !important;
 }
 
-/* Sidebar */
+/* SIDEBAR */
 [data-testid="stSidebar"] {
-    background-color: #143D2B;
+    background-color: #143D2B !important;
 }
 
 [data-testid="stSidebar"] * {
-    color: white;
-}
-
-/* Hero section */
-.hero {
-    background:
-    linear-gradient(rgba(12,45,30,0.70), rgba(12,45,30,0.78)),
-    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1800");
-
-    background-size: cover;
-    background-position: center;
-    padding: 85px 55px;
-    border-radius: 20px;
-    color: white;
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-size: 54px !important;
     color: #FFFFFF !important;
-    font-weight: 800 !important;
+}
+
+/* HERO SECTION */
+.hero h1,
+.hero p {
+    color: #FFFFFF !important;
 }
 
 .hero h3 {
     color: #B9E5C7 !important;
-    font-size: 23px !important;
-    font-weight: 700 !important;
 }
 
-.hero p {
-    font-size: 18px !important;
-    color: #FFFFFF !important;
-    max-width: 750px;
-    line-height: 1.7;
-}
-
-/* Section headings */
-.section-title {
-    color: #174D35 !important;
-    font-size: 30px !important;
-    font-weight: 750 !important;
-}
-
-.subtitle {
-    color: #526D5D !important;
-    font-size: 16px !important;
-}
-
-/* Information cards */
-.info-card {
-    background: #FFFFFF;
-    padding: 24px;
-    border-radius: 15px;
-    border-top: 4px solid #31965E;
-    min-height: 155px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    opacity: 1 !important;
-    filter: none !important;
-}
-
-.info-card h3 {
-    color: #174D35 !important;
-    font-weight: 700 !important;
-}
-
-.info-card p {
-    color: #374D40 !important;
-}
-
-/* Feature cards */
-.feature-card {
-    background: #FFFFFF;
-    border-radius: 15px;
-    padding: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    min-height: 240px;
-    opacity: 1 !important;
-    filter: none !important;
-}
-
-.feature-card h3 {
-    color: #174D35 !important;
-    font-size: 19px !important;
-}
-
-.feature-card p {
-    color: #374D40 !important;
-}
-
-/* Process step cards */
-.step-card {
-    background: #E8F2E9;
-    border-radius: 14px;
-    padding: 22px;
-    min-height: 150px;
-    opacity: 1 !important;
-    filter: none !important;
-}
-
+/* CARDS */
+.info-card h3,
+.feature-card h3,
 .step-card h3 {
-    color: #236343 !important;
+    color: #174D35 !important;
 }
 
-/* Bottom banner */
-.bottom-banner {
-    background: linear-gradient(110deg,#174B35,#34885A);
-    padding: 35px;
-    border-radius: 17px;
-    color: white;
-    text-align: center;
+.info-card p,
+.feature-card p,
+.step-card p {
+    color: #26352B !important;
 }
 
-.bottom-banner h2 {
-    color: #FFFFFF !important;
+/* REMOVE FADED EFFECTS */
+* {
+    text-shadow: none;
 }
 
-/* Buttons */
-.stButton button {
-    background: #26794D;
-    color: white !important;
-    border-radius: 9px;
-    border: none;
-    padding: 10px 25px;
-    font-weight: 600;
-}
-
-.stButton button:hover {
-    background: #174B35;
-    color: white !important;
-}
-
-/* Prevent faded text in cards */
-.platform-card,
-.info-card,
-.feature-card,
-.step-card {
-    opacity: 1 !important;
-    filter: none !important;
-}
-
-/* Keep text sharp inside cards */
-.info-card *,
-.feature-card *,
-.step-card * {
-    text-shadow: none !important;
-    filter: none !important;
+/* BACKGROUND */
+.stApp {
+    background: #F5F8F5 !important;
 }
 
 </style>
