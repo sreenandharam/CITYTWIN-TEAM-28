@@ -1,42 +1,18 @@
+
 from pathlib import Path
 from folium.plugins import HeatMap
 import streamlit as st
-st.set_page_config(
-    page_title="CityTwin",
-    layout="wide"
-)
- 
-# FIX FADED TEXT
-st.markdown("""
-<style>
-.platform-card h2,
-.platform-card h3 {
-    color: #174D3A !important;
-    opacity: 1 !important;
-}
- 
-.platform-card p {
-    color: #374151 !important;
-    opacity: 1 !important;
-}
- 
-.platform-card {
-    opacity: 1 !important;
-    filter: none !important;
-}
-</style>
-""", unsafe_allow_html=True)
 import pandas as pd
 import folium
 from streamlit_folium import st_folium
-from pathlib import Path
+
 from city_map import render_intervention_map
 from cooling_simulator import simulate_cooling
 from heat_risk import analyze_heat_risk
 
 
 # ==================================================
-# PAGE CONFIGURATION
+# PAGE CONFIGURATION - KEEP ONLY ONE
 # ==================================================
 
 st.set_page_config(
@@ -46,27 +22,43 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ==================================================
-# IMAGE URLS
-# ==================================================
-
-CITY_IMAGE = "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1800"
-GREEN_IMAGE = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
-TREES_IMAGE = "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
-CITY_PARK = "https://images.unsplash.com/photo-1511497584788-876760111969?w=900"
-BUILDINGS_IMAGE = "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"
 
 # ==================================================
-# CUSTOM GREEN THEME
+# CLEAR AND SHARP TEXT STYLING
 # ==================================================
 
 st.markdown("""
 <style>
 
+/* Main application background */
 .stApp {
     background: #F5F8F5;
 }
 
+/* Improve text rendering */
+html, body, [data-testid="stApp"] {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+/* General headings */
+h1, h2, h3, h4 {
+    color: #174D35 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* General paragraph and markdown text */
+p, li, label,
+[data-testid="stMarkdownContainer"] {
+    opacity: 1 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #143D2B;
 }
@@ -75,6 +67,7 @@ st.markdown("""
     color: white;
 }
 
+/* Hero section */
 .hero {
     background:
     linear-gradient(rgba(12,45,30,0.70), rgba(12,45,30,0.78)),
@@ -89,79 +82,92 @@ st.markdown("""
 }
 
 .hero h1 {
-    font-size: 54px;
-    color: white;
-    font-weight: 800;
+    font-size: 54px !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
 }
 
 .hero h3 {
-    color: #B9E5C7;
-    font-size: 23px;
+    color: #B9E5C7 !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
 }
 
 .hero p {
-    font-size: 18px;
-    color: white;
+    font-size: 18px !important;
+    color: #FFFFFF !important;
     max-width: 750px;
     line-height: 1.7;
 }
 
+/* Section headings */
 .section-title {
-    color: #174D35;
-    font-size: 30px;
-    font-weight: 750;
+    color: #174D35 !important;
+    font-size: 30px !important;
+    font-weight: 750 !important;
 }
 
 .subtitle {
-    color: #678070;
-    font-size: 16px;
+    color: #526D5D !important;
+    font-size: 16px !important;
 }
 
+/* Information cards */
 .info-card {
-    background: white;
+    background: #FFFFFF;
     padding: 24px;
     border-radius: 15px;
     border-top: 4px solid #31965E;
     min-height: 155px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    opacity: 1 !important;
+    filter: none !important;
 }
 
 .info-card h3 {
-    color: #174D35;
+    color: #174D35 !important;
+    font-weight: 700 !important;
 }
 
 .info-card p {
-    color: #65776C;
+    color: #374D40 !important;
 }
 
+/* Feature cards */
 .feature-card {
-    background: white;
+    background: #FFFFFF;
     border-radius: 15px;
     padding: 15px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
     min-height: 240px;
+    opacity: 1 !important;
+    filter: none !important;
 }
 
 .feature-card h3 {
-    color: #174D35;
-    font-size: 19px;
+    color: #174D35 !important;
+    font-size: 19px !important;
 }
 
 .feature-card p {
-    color: #65776C;
+    color: #374D40 !important;
 }
 
+/* Process step cards */
 .step-card {
     background: #E8F2E9;
     border-radius: 14px;
     padding: 22px;
     min-height: 150px;
+    opacity: 1 !important;
+    filter: none !important;
 }
 
 .step-card h3 {
-    color: #236343;
+    color: #236343 !important;
 }
 
+/* Bottom banner */
 .bottom-banner {
     background: linear-gradient(110deg,#174B35,#34885A);
     padding: 35px;
@@ -171,16 +177,13 @@ st.markdown("""
 }
 
 .bottom-banner h2 {
-    color: white;
+    color: #FFFFFF !important;
 }
 
-h1, h2, h3 {
-    color: #174D35;
-}
-
+/* Buttons */
 .stButton button {
     background: #26794D;
-    color: white;
+    color: white !important;
     border-radius: 9px;
     border: none;
     padding: 10px 25px;
@@ -189,11 +192,40 @@ h1, h2, h3 {
 
 .stButton button:hover {
     background: #174B35;
-    color: white;
+    color: white !important;
+}
+
+/* Prevent faded text in cards */
+.platform-card,
+.info-card,
+.feature-card,
+.step-card {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* Keep text sharp inside cards */
+.info-card *,
+.feature-card *,
+.step-card * {
+    text-shadow: none !important;
+    filter: none !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
+
+# ==================================================
+# IMAGE URLS
+# ==================================================
+
+CITY_IMAGE = "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1800"
+GREEN_IMAGE = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+TREES_IMAGE = "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
+CITY_PARK = "https://images.unsplash.com/photo-1511497584788-876760111969?w=900"
+BUILDINGS_IMAGE = "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"
+
 
 # ==================================================
 # DATA LOADING
@@ -201,14 +233,19 @@ h1, h2, h3 {
 
 DATA_DIR = Path("data")
 
+
 def load_data(filename):
     path = DATA_DIR / filename
+
     if path.exists():
         return pd.read_csv(path)
+
     return pd.DataFrame()
+
 
 areas = load_data("areas.csv")
 heat = load_data("heat_points.csv")
+
 
 # ==================================================
 # SESSION NAVIGATION
@@ -216,6 +253,7 @@ heat = load_data("heat_points.csv")
 
 if "page" not in st.session_state:
     st.session_state.page = "Home"
+
 
 # ==================================================
 # SIDEBAR
@@ -249,6 +287,7 @@ st.sidebar.write("Kengeri, Bengaluru")
 st.sidebar.markdown("---")
 st.sidebar.caption("Smart City Environmental Intelligence")
 
+
 # ==================================================
 # WELCOME PAGE
 # ==================================================
@@ -272,6 +311,7 @@ if st.session_state.page == "Home":
 
     with left:
         st.markdown("## Discover a Smarter Way to Understand Cities")
+
         st.write("""
         CityTwin is an urban environmental intelligence platform
         that uses geographical data and interactive visualizations
@@ -290,8 +330,11 @@ if st.session_state.page == "Home":
         st.image(CITY_PARK, use_container_width=True)
 
     st.markdown("---")
-    st.markdown('<p class="section-title">Explore Our Platform</p>',
-                unsafe_allow_html=True)
+
+    st.markdown(
+        '<p class="section-title">Explore Our Platform</p>',
+        unsafe_allow_html=True
+    )
 
     c1, c2, c3 = st.columns(3)
 
@@ -310,14 +353,17 @@ if st.session_state.page == "Home":
         st.markdown("### Sustainable Cooling")
         st.write("Explore green solutions for creating cooler urban spaces.")
 
+
 # ==================================================
 # MAIN DASHBOARD
 # ==================================================
 
 elif st.session_state.page == "Dashboard":
 
-    st.markdown('<p class="section-title">CityTwin Dashboard</p>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<p class="section-title">CityTwin Dashboard</p>',
+        unsafe_allow_html=True
+    )
 
     st.markdown(
         '<p class="subtitle">Urban Heat Intelligence | Kengeri, Bengaluru</p>',
@@ -435,19 +481,23 @@ elif st.session_state.page == "Dashboard":
 
 
 # ==================================================
-# HEAT MAP - MEMBER 1 INTEGRATION
+# HEAT MAP
 # ==================================================
 
 elif st.session_state.page == "Heat Map":
 
     st.markdown("## Urban Heat Intelligence")
-    st.write("Explore temperature patterns and identify heat-risk zones across Kengeri, Bengaluru.")
+
+    st.write(
+        "Explore temperature patterns and identify heat-risk zones across Kengeri, Bengaluru."
+    )
 
     if heat.empty:
         st.error("heat_points.csv was not found inside the data folder.")
 
     else:
         required_columns = ["latitude", "longitude", "lst_c", "zone"]
+
         missing_columns = [
             col for col in required_columns if col not in heat.columns
         ]
@@ -464,9 +514,11 @@ elif st.session_state.page == "Heat Map":
             heat_data["latitude"] = pd.to_numeric(
                 heat_data["latitude"], errors="coerce"
             )
+
             heat_data["longitude"] = pd.to_numeric(
                 heat_data["longitude"], errors="coerce"
             )
+
             heat_data["lst_c"] = pd.to_numeric(
                 heat_data["lst_c"], errors="coerce"
             )
@@ -487,6 +539,7 @@ elif st.session_state.page == "Heat Map":
 
             if heat_data.empty:
                 st.warning("No valid heat-point records were found.")
+
             else:
                 zone_colors = {
                     "Low": "#2ecc71",
@@ -514,10 +567,12 @@ elif st.session_state.page == "Heat Map":
                     filtered_heat["lst_c"].mean()
                     if not filtered_heat.empty else 0
                 )
+
                 max_temp = (
                     filtered_heat["lst_c"].max()
                     if not filtered_heat.empty else 0
                 )
+
                 min_temp = (
                     filtered_heat["lst_c"].min()
                     if not filtered_heat.empty else 0
@@ -529,14 +584,17 @@ elif st.session_state.page == "Heat Map":
                     "Average LST",
                     f"{avg_temp:.2f} °C" if not filtered_heat.empty else "N/A"
                 )
+
                 m2.metric(
                     "Maximum LST",
                     f"{max_temp:.2f} °C" if not filtered_heat.empty else "N/A"
                 )
+
                 m3.metric(
                     "Minimum LST",
                     f"{min_temp:.2f} °C" if not filtered_heat.empty else "N/A"
                 )
+
                 m4.metric("Visible Locations", len(filtered_heat))
 
                 st.markdown("---")
@@ -648,6 +706,7 @@ elif st.session_state.page == "Heat Map":
                     )
 
                     st.metric("High-Risk Locations", high_risk)
+
                     st.metric(
                         "High-Risk Percentage",
                         f"{risk_percentage:.1f}%"
@@ -666,6 +725,7 @@ elif st.session_state.page == "Heat Map":
                 }
 
                 for zone in selected_zones:
+
                     count = len(
                         filtered_heat[filtered_heat["zone"] == zone]
                     )
@@ -674,6 +734,7 @@ elif st.session_state.page == "Heat Map":
                         st.markdown(
                             f"**{zone} Zone ({count} locations)**"
                         )
+
                         st.write(recommendations[zone])
 
                 st.markdown("---")
@@ -707,7 +768,6 @@ elif st.session_state.page == "Heat Map":
 # ENVIRONMENTAL ANALYSIS
 # ==================================================
 
-
 elif st.session_state.page == "Environmental Analysis":
 
     st.markdown("## Environmental Heat Risk Analysis")
@@ -720,12 +780,12 @@ elif st.session_state.page == "Environmental Analysis":
     try:
         df = analyze_heat_risk()
 
-        # Summary metrics
         st.markdown("### Heat Risk Overview")
 
         total_locations = len(df)
         average_temperature = df["lst_c"].mean()
         average_risk = df["risk_score"].mean()
+
         high_risk_locations = df["risk_level"].isin(
             ["High", "Very High"]
         ).sum()
@@ -733,19 +793,20 @@ elif st.session_state.page == "Environmental Analysis":
         c1, c2, c3, c4 = st.columns(4)
 
         c1.metric("Total Locations", total_locations)
+
         c2.metric(
             "Average Temperature",
             f"{average_temperature:.2f} °C"
         )
+
         c3.metric(
             "Average Risk Score",
             f"{average_risk:.2f}/100"
         )
+
         c4.metric("High-Risk Locations", int(high_risk_locations))
 
         st.markdown("---")
-
-        # Risk distribution
         st.markdown("### Heat Risk Distribution")
 
         risk_order = ["Low", "Moderate", "High", "Very High"]
@@ -775,15 +836,12 @@ elif st.session_state.page == "Environmental Analysis":
             st.bar_chart(temperature_summary)
 
         st.markdown("---")
-
-        # Risk score analysis
         st.markdown("### Location Risk Scores")
 
         st.line_chart(
             df[["risk_score"]].reset_index(drop=True)
         )
 
-        # Highest-risk locations
         st.markdown("### Priority Locations")
 
         st.dataframe(
@@ -802,7 +860,6 @@ elif st.session_state.page == "Environmental Analysis":
             hide_index=True
         )
 
-        # Download results
         st.download_button(
             label="Download Heat Risk Results",
             data=df.to_csv(index=False).encode("utf-8"),
@@ -815,12 +872,9 @@ elif st.session_state.page == "Environmental Analysis":
     except Exception as error:
         st.error(f"Unable to load heat risk analysis: {error}")
 
-# ==================================================
-# RECOMMENDATIONS
-# ==================================================
 
 # ==================================================
-# COOLING SIMULATOR - MEMBER 3 INTEGRATION
+# COOLING SIMULATOR
 # ==================================================
 
 elif st.session_state.page == "Cooling Simulator":
@@ -952,9 +1006,7 @@ elif st.session_state.page == "Cooling Simulator":
 
         except (ValueError, KeyError, TypeError) as error:
             st.error(f"Simulation error: {error}")
-# ==================================================
-# RECOMMENDATIONS
-# ==================================================
+
 
 # ==================================================
 # RECOMMENDATIONS
@@ -970,55 +1022,59 @@ elif st.session_state.page == "Recommendations":
     """)
 
     st.markdown("---")
-
-    # Recommendation overview
     st.markdown("### Recommended Cooling Strategies")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown("### Tree Plantation")
+
         st.image(
             "https://images.unsplash.com/photo-1448375240586-882707db888b",
             use_container_width=True
         )
+
         st.write("""
         Increase green cover in locations with high land surface
         temperatures. Trees provide shade and support urban cooling.
         """)
+
         st.success("Priority: High")
 
     with col2:
         st.markdown("### Cool Roofs")
+
         st.image(
             "https://images.unsplash.com/photo-1511818966892-d7d671e672a2",
             use_container_width=True
         )
+
         st.write("""
         Apply reflective roofing materials to reduce heat absorption
         by buildings and improve thermal comfort.
         """)
+
         st.warning("Priority: Medium")
 
     with col3:
         st.markdown("### Shaded Corridors")
+
         st.image(
             "https://images.unsplash.com/photo-1473448912268-2022ce9509d8",
             use_container_width=True
         )
+
         st.write("""
         Create shaded pedestrian routes using trees and other
         shading structures to reduce direct heat exposure.
         """)
+
         st.success("Priority: High")
 
     st.markdown("---")
-
-    # Dynamic recommendations from Member 2
     st.markdown("### Location-Based Recommendations")
 
     try:
-
         risk_df = analyze_heat_risk()
 
         high_risk = risk_df[
@@ -1140,8 +1196,6 @@ elif st.session_state.page == "Recommendations":
         )
 
     st.markdown("---")
-
-    # Implementation roadmap
     st.markdown("### Suggested Implementation Roadmap")
 
     roadmap = [
@@ -1174,7 +1228,6 @@ elif st.session_state.page == "Recommendations":
     )
 
     st.markdown("---")
-
     st.markdown("### Expected Benefits")
 
     b1, b2, b3 = st.columns(3)
@@ -1191,7 +1244,7 @@ elif st.session_state.page == "Recommendations":
 
 
 # ==================================================
-# INTERVENTION MAP - MEMBER 3 INTEGRATION
+# INTERVENTION MAP
 # ==================================================
 
 elif st.session_state.page == "Intervention Map":
@@ -1210,13 +1263,10 @@ elif st.session_state.page == "Intervention Map":
 # ABOUT US
 # ==================================================
 
-# ==================================================
-# ABOUT US
-# ==================================================
-
 elif st.session_state.page == "About Us":
 
     st.markdown("## About CityTwin")
+
     st.markdown(
         "### Understanding urban heat. Planning cooler cities."
     )
@@ -1228,7 +1278,6 @@ elif st.session_state.page == "About Us":
     )
 
     st.markdown("---")
-
     st.markdown("### The idea behind CityTwin")
 
     st.write("""
@@ -1244,7 +1293,6 @@ elif st.session_state.page == "About Us":
     """)
 
     st.markdown("---")
-
     st.markdown("### The urban challenge")
 
     col1, col2 = st.columns([1, 1])
@@ -1257,6 +1305,7 @@ elif st.session_state.page == "About Us":
 
     with col2:
         st.markdown("#### Why urban heat matters")
+
         st.write("""
         - Dense buildings and roads can increase heat absorption.
         - Limited green spaces reduce natural cooling.
@@ -1266,7 +1315,6 @@ elif st.session_state.page == "About Us":
         """)
 
     st.markdown("---")
-
     st.markdown("### What CityTwin brings together")
 
     col1, col2, col3 = st.columns(3)
@@ -1276,7 +1324,9 @@ elif st.session_state.page == "About Us":
             "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700",
             use_container_width=True
         )
+
         st.markdown("#### Heat Intelligence")
+
         st.write(
             "Visualises heat distribution and identifies low, moderate, "
             "high and very high heat-risk zones."
@@ -1287,7 +1337,9 @@ elif st.session_state.page == "About Us":
             "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700",
             use_container_width=True
         )
+
         st.markdown("#### Risk Analysis")
+
         st.write(
             "Processes temperature information, calculates risk scores "
             "and highlights priority locations."
@@ -1298,14 +1350,15 @@ elif st.session_state.page == "About Us":
             "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700",
             use_container_width=True
         )
+
         st.markdown("#### Cooling Strategies")
+
         st.write(
             "Explores tree plantation, cool roofs and shaded corridors "
             "through intervention planning and simulation."
         )
 
     st.markdown("---")
-
     st.markdown("### How our team built CityTwin")
 
     team_data = pd.DataFrame({
@@ -1326,13 +1379,13 @@ elif st.session_state.page == "About Us":
     st.table(team_data)
 
     st.markdown("---")
-
     st.markdown("### Technology behind the platform")
 
     tech_col1, tech_col2 = st.columns(2)
 
     with tech_col1:
         st.markdown("#### Development")
+
         st.write("""
         - Python
         - Streamlit
@@ -1342,6 +1395,7 @@ elif st.session_state.page == "About Us":
 
     with tech_col2:
         st.markdown("#### Mapping and Data")
+
         st.write("""
         - Folium
         - Streamlit-Folium
@@ -1350,7 +1404,6 @@ elif st.session_state.page == "About Us":
         """)
 
     st.markdown("---")
-
     st.markdown("### Our vision")
 
     st.image(
