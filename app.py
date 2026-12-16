@@ -58,6 +58,17 @@ st.markdown("""
 .vega-embed svg {
     background-color: #FFFFFF !important;
 }
+/* DATASET BACKGROUND - WHITE */
+[data-testid="stDataFrame"],
+[data-testid="stDataFrame"] > div,
+[data-testid="stDataFrame"] iframe {
+    background-color: #FFFFFF !important;
+}
+
+/* DATASET TEXT - DARK AND VISIBLE */
+[data-testid="stDataFrame"] {
+    color: #26352B !important;
+}
 
 /* ================================================
    MAIN WEBSITE BACKGROUND
