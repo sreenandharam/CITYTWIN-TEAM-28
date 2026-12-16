@@ -13,7 +13,7 @@ from heat_risk import analyze_heat_risk
 
 
 # ==================================================
-# PAGE CONFIGURATION - MUST BE FIRST STREAMLIT COMMAND
+# PAGE CONFIGURATION
 # ==================================================
 
 st.set_page_config(
@@ -32,29 +32,26 @@ st.markdown("""
 <style>
 
 /* ================================================
-   MAIN WEBSITE
+   MAIN WEBSITE BACKGROUND
 ================================================ */
 
-.stApp {
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
     background-color: #F5F8F5 !important;
     color: #26352B !important;
 }
 
-[data-testid="stAppViewContainer"] {
-    background-color: #F5F8F5 !important;
-}
+/* ================================================
+   NORMAL TEXT
+================================================ */
 
-[data-testid="stMain"] {
-    background-color: #F5F8F5 !important;
-}
-
-[data-testid="stMarkdownContainer"] {
-    color: #26352B !important;
-}
-
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li,
-[data-testid="stMarkdownContainer"] span {
+[data-testid="stMarkdownContainer"],
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown span {
     color: #26352B !important;
     opacity: 1 !important;
 }
@@ -70,26 +67,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ================================================
-   NORMAL TEXT AND WIDGETS
-================================================ */
-
-.stMarkdown p,
-.stMarkdown li,
-.stText,
-.stCaption,
-[data-testid="stWidgetLabel"],
-[data-testid="stMetricLabel"],
-[data-testid="stMetricValue"] {
-    color: #26352B !important;
-    opacity: 1 !important;
-}
-
-label {
-    opacity: 1 !important;
-}
-
-/* ================================================
-   SIDEBAR BACKGROUND
+   SIDEBAR
 ================================================ */
 
 [data-testid="stSidebar"] {
@@ -102,8 +80,6 @@ label {
 [data-testid="stSidebar"] > div {
     background-color: #143D2B !important;
 }
-
-/* SIDEBAR ALL TEXT */
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
@@ -118,8 +94,6 @@ label {
     text-shadow: none !important;
 }
 
-/* SIDEBAR NAVIGATION */
-
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
     color: #FFFFFF !important;
     opacity: 1 !important;
@@ -132,14 +106,9 @@ label {
     font-weight: 500 !important;
 }
 
-/* SIDEBAR RADIO BUTTONS */
-
-[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-    gap: 8px !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    opacity: 1 !important;
+[data-testid="stSidebar"] [data-testid="stRadio"] * {
+    filter: none !important;
+    text-shadow: none !important;
 }
 
 /* ================================================
@@ -155,7 +124,8 @@ label {
     padding: 65px 55px;
     border-radius: 18px;
     margin-bottom: 30px;
-    color: #FFFFFF !important;
+    opacity: 1 !important;
+    filter: none !important;
 }
 
 .hero h1 {
@@ -198,45 +168,33 @@ label {
    INFORMATION CARDS
 ================================================ */
 
+.info-card,
+.feature-card,
+.step-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #DCE9DF !important;
+    border-radius: 12px;
+    padding: 22px;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: 0 3px 12px rgba(25, 70, 45, 0.06);
+}
+
 .info-card {
-    background-color: #FFFFFF !important;
-    border: 1px solid #DCE9DF;
-    border-left: 5px solid #31965E;
-    border-radius: 12px;
-    padding: 22px;
+    border-left: 5px solid #31965E !important;
     min-height: 145px;
-    box-shadow: 0 3px 12px rgba(25, 70, 45, 0.07);
 }
 
-.info-card h3 {
-    color: #174D35 !important;
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-
-.info-card p {
-    color: #26352B !important;
-    line-height: 1.7;
-}
-
-/* ================================================
-   FEATURE CARDS
-================================================ */
-
-.feature-card {
-    background-color: #FFFFFF !important;
-    border: 1px solid #DCE9DF;
-    border-radius: 12px;
-    padding: 22px;
-    min-height: 150px;
-}
-
+.info-card h3,
 .feature-card h3 {
     color: #174D35 !important;
+    font-size: 21px;
 }
 
+.info-card p,
 .feature-card p {
     color: #26352B !important;
+    line-height: 1.7;
 }
 
 /* ================================================
@@ -244,12 +202,7 @@ label {
 ================================================ */
 
 .step-card {
-    background-color: #FFFFFF !important;
-    border: 1px solid #DCE9DF;
-    border-radius: 12px;
-    padding: 20px;
     min-height: 175px;
-    box-shadow: 0 3px 10px rgba(25, 70, 45, 0.06);
 }
 
 .step-card h3 {
@@ -275,20 +228,16 @@ label {
         110deg,
         #174D35,
         #31965E
-    );
+    ) !important;
     padding: 30px;
     border-radius: 14px;
     text-align: center;
     margin-top: 25px;
 }
 
-.bottom-banner h2 {
-    color: #FFFFFF !important;
-}
-
+.bottom-banner h2,
 .bottom-banner p {
     color: #FFFFFF !important;
-    font-size: 16px;
 }
 
 /* ================================================
@@ -318,17 +267,97 @@ label {
 
 [data-testid="stMetric"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #DCE9DF;
+    border: 1px solid #DCE9DF !important;
     border-radius: 10px;
     padding: 15px;
 }
 
-[data-testid="stMetricLabel"] {
-    color: #557363 !important;
-}
-
+[data-testid="stMetricLabel"],
 [data-testid="stMetricValue"] {
     color: #174D35 !important;
+    opacity: 1 !important;
+}
+
+/* ================================================
+   EXPANDERS
+================================================ */
+
+[data-testid="stExpander"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #DCE9DF !important;
+    border-radius: 10px;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] p {
+    color: #174D35 !important;
+    opacity: 1 !important;
+}
+
+/* ================================================
+   INPUT FIELDS
+================================================ */
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stTextArea textarea {
+    background-color: #FFFFFF !important;
+    color: #26352B !important;
+    border: 1px solid #B8D0BE !important;
+    border-radius: 7px !important;
+}
+
+/* ================================================
+   SELECT BOXES AND DROPDOWNS
+================================================ */
+
+[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: #26352B !important;
+    border-color: #B8D0BE !important;
+}
+
+[data-baseweb="select"] input {
+    color: #26352B !important;
+}
+
+/* Dropdown popup */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-baseweb="menu"] ul {
+    background-color: #FFFFFF !important;
+    color: #26352B !important;
+}
+
+[data-baseweb="menu"] li,
+[data-baseweb="menu"] span {
+    color: #26352B !important;
+}
+
+/* ================================================
+   MULTISELECT TAGS
+================================================ */
+
+[data-baseweb="tag"] {
+    background-color: #DCEFE1 !important;
+}
+
+[data-baseweb="tag"] span {
+    color: #174D35 !important;
+}
+
+/* ================================================
+   SLIDERS
+================================================ */
+
+[data-testid="stSlider"] {
+    color: #174D35 !important;
+}
+
+[data-testid="stSlider"] label {
+    color: #26352B !important;
 }
 
 /* ================================================
@@ -338,32 +367,41 @@ label {
 [data-testid="stDataFrame"],
 [data-testid="stTable"] {
     background-color: #FFFFFF !important;
+    color: #26352B !important;
+    border-radius: 8px;
 }
 
 /* ================================================
-   INPUTS
+   ALERTS
 ================================================ */
 
-.stTextInput input,
-.stNumberInput input,
-.stSelectbox div,
-.stMultiSelect div {
+[data-testid="stAlert"] {
+    background-color: #EAF3EC !important;
+    color: #26352B !important;
+    border: 1px solid #D2E4D6 !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
     color: #26352B !important;
 }
 
 /* ================================================
-   REMOVE FADED AND BLUR EFFECTS
+   PROGRESS BAR
 ================================================ */
 
-.hero,
-.info-card,
-.feature-card,
-.step-card,
-.bottom-banner {
+[data-testid="stProgress"] {
+    background-color: #E1EDE4 !important;
+}
+
+/* ================================================
+   CAPTIONS
+================================================ */
+
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #557363 !important;
     opacity: 1 !important;
-    filter: none !important;
-    backdrop-filter: none !important;
-    text-shadow: none !important;
 }
 
 /* ================================================
@@ -377,11 +415,26 @@ label {
 }
 
 /* ================================================
-   RESPONSIVE IMAGES
+   IMAGES
 ================================================ */
 
 [data-testid="stImage"] img {
     border-radius: 10px;
+}
+
+/* ================================================
+   REMOVE BLUR
+================================================ */
+
+.hero,
+.info-card,
+.feature-card,
+.step-card,
+.bottom-banner {
+    opacity: 1 !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
 }
 
 </style>
@@ -517,23 +570,17 @@ if st.session_state.page == "Home":
     with c1:
         st.image(BUILDINGS_IMAGE, use_container_width=True)
         st.markdown("### Urban Heat Mapping")
-        st.write(
-            "Explore the distribution of heat across different city regions."
-        )
+        st.write("Explore the distribution of heat across different city regions.")
 
     with c2:
         st.image(GREEN_IMAGE, use_container_width=True)
         st.markdown("### Environmental Analysis")
-        st.write(
-            "Understand vegetation, built-up areas and environmental conditions."
-        )
+        st.write("Understand vegetation, built-up areas and environmental conditions.")
 
     with c3:
         st.image(TREES_IMAGE, use_container_width=True)
         st.markdown("### Sustainable Cooling")
-        st.write(
-            "Explore green solutions for creating cooler urban spaces."
-        )
+        st.write("Explore green solutions for creating cooler urban spaces.")
 
 
 # ==================================================
@@ -553,7 +600,6 @@ elif st.session_state.page == "Dashboard":
     )
 
     st.markdown("---")
-
     st.markdown("## Project Overview")
 
     st.write("""
@@ -571,23 +617,17 @@ elif st.session_state.page == "Dashboard":
     with a:
         st.image(CITY_IMAGE, use_container_width=True)
         st.markdown("### Urban Environment")
-        st.write(
-            "Understand the relationship between urban spaces and heat."
-        )
+        st.write("Understand the relationship between urban spaces and heat.")
 
     with b:
         st.image(BUILDINGS_IMAGE, use_container_width=True)
         st.markdown("### Heat Intelligence")
-        st.write(
-            "Identify and compare different heat-risk regions."
-        )
+        st.write("Identify and compare different heat-risk regions.")
 
     with c:
         st.image(GREEN_IMAGE, use_container_width=True)
         st.markdown("### Green Infrastructure")
-        st.write(
-            "Explore nature-based cooling possibilities."
-        )
+        st.write("Explore nature-based cooling possibilities.")
 
     st.markdown("---")
     st.markdown("## Key Features")
@@ -685,12 +725,7 @@ elif st.session_state.page == "Heat Map":
 
     else:
 
-        required_columns = [
-            "latitude",
-            "longitude",
-            "lst_c",
-            "zone"
-        ]
+        required_columns = ["latitude", "longitude", "lst_c", "zone"]
 
         missing_columns = [
             col for col in required_columns
@@ -698,7 +733,6 @@ elif st.session_state.page == "Heat Map":
         ]
 
         if missing_columns:
-
             st.error(
                 "Missing required columns in heat_points.csv: "
                 + ", ".join(missing_columns)
@@ -709,52 +743,33 @@ elif st.session_state.page == "Heat Map":
             heat_data = heat.copy()
 
             heat_data["latitude"] = pd.to_numeric(
-                heat_data["latitude"],
-                errors="coerce"
+                heat_data["latitude"], errors="coerce"
             )
 
             heat_data["longitude"] = pd.to_numeric(
-                heat_data["longitude"],
-                errors="coerce"
+                heat_data["longitude"], errors="coerce"
             )
 
             heat_data["lst_c"] = pd.to_numeric(
-                heat_data["lst_c"],
-                errors="coerce"
+                heat_data["lst_c"], errors="coerce"
             )
 
             heat_data["zone"] = (
-                heat_data["zone"]
-                .astype(str)
-                .str.strip()
-                .str.title()
+                heat_data["zone"].astype(str).str.strip().str.title()
             )
 
             heat_data = heat_data.dropna(
-                subset=[
-                    "latitude",
-                    "longitude",
-                    "lst_c",
-                    "zone"
-                ]
+                subset=["latitude", "longitude", "lst_c", "zone"]
             )
 
-            valid_zones = [
-                "Low",
-                "Moderate",
-                "High",
-                "Very High"
-            ]
+            valid_zones = ["Low", "Moderate", "High", "Very High"]
 
             heat_data = heat_data[
                 heat_data["zone"].isin(valid_zones)
             ]
 
             if heat_data.empty:
-
-                st.warning(
-                    "No valid heat-point records were found."
-                )
+                st.warning("No valid heat-point records were found.")
 
             else:
 
@@ -799,26 +814,20 @@ elif st.session_state.page == "Heat Map":
 
                 m1.metric(
                     "Average LST",
-                    f"{avg_temp:.2f} °C"
-                    if not filtered_heat.empty else "N/A"
+                    f"{avg_temp:.2f} °C" if not filtered_heat.empty else "N/A"
                 )
 
                 m2.metric(
                     "Maximum LST",
-                    f"{max_temp:.2f} °C"
-                    if not filtered_heat.empty else "N/A"
+                    f"{max_temp:.2f} °C" if not filtered_heat.empty else "N/A"
                 )
 
                 m3.metric(
                     "Minimum LST",
-                    f"{min_temp:.2f} °C"
-                    if not filtered_heat.empty else "N/A"
+                    f"{min_temp:.2f} °C" if not filtered_heat.empty else "N/A"
                 )
 
-                m4.metric(
-                    "Visible Locations",
-                    len(filtered_heat)
-                )
+                m4.metric("Visible Locations", len(filtered_heat))
 
                 st.markdown("---")
                 st.markdown("### Interactive Urban Heat Map")
@@ -855,10 +864,7 @@ elif st.session_state.page == "Heat Map":
                     for _, row in filtered_heat.iterrows():
 
                         zone = row["zone"]
-                        color = zone_colors.get(
-                            zone,
-                            "#777777"
-                        )
+                        color = zone_colors.get(zone, "#777777")
 
                         folium.CircleMarker(
                             location=[
@@ -885,7 +891,6 @@ elif st.session_state.page == "Heat Map":
                         ).add_to(marker_group)
 
                     marker_group.add_to(heat_map)
-
                     folium.LayerControl().add_to(heat_map)
 
                     st_folium(
@@ -896,10 +901,7 @@ elif st.session_state.page == "Heat Map":
                     )
 
                 else:
-
-                    st.info(
-                        "Select at least one heat zone to display the map."
-                    )
+                    st.info("Select at least one heat zone to display the map.")
 
                 st.markdown("---")
                 st.markdown("### Heat Zone Distribution")
@@ -913,7 +915,6 @@ elif st.session_state.page == "Heat Map":
                 chart_col, risk_col = st.columns([1.4, 1])
 
                 with chart_col:
-
                     st.bar_chart(
                         zone_counts,
                         color="#31965E"
@@ -927,9 +928,7 @@ elif st.session_state.page == "Heat Map":
 
                     high_risk = len(
                         heat_data[
-                            heat_data["zone"].isin(
-                                ["High", "Very High"]
-                            )
+                            heat_data["zone"].isin(["High", "Very High"])
                         ]
                     )
 
@@ -938,19 +937,14 @@ elif st.session_state.page == "Heat Map":
                         if total_locations > 0 else 0
                     )
 
-                    st.metric(
-                        "High-Risk Locations",
-                        high_risk
-                    )
+                    st.metric("High-Risk Locations", high_risk)
 
                     st.metric(
                         "High-Risk Percentage",
                         f"{risk_percentage:.1f}%"
                     )
 
-                    st.progress(
-                        int(risk_percentage)
-                    )
+                    st.progress(int(risk_percentage))
 
                 st.markdown("---")
                 st.markdown("### Zone-wise Cooling Recommendations")
@@ -965,17 +959,11 @@ elif st.session_state.page == "Heat Map":
                 for zone in selected_zones:
 
                     count = len(
-                        filtered_heat[
-                            filtered_heat["zone"] == zone
-                        ]
+                        filtered_heat[filtered_heat["zone"] == zone]
                     )
 
                     if count > 0:
-
-                        st.markdown(
-                            f"**{zone} Zone ({count} locations)**"
-                        )
-
+                        st.markdown(f"**{zone} Zone ({count} locations)**")
                         st.write(recommendations[zone])
 
                 st.markdown("---")
@@ -1034,35 +1022,15 @@ elif st.session_state.page == "Environmental Analysis":
 
         c1, c2, c3, c4 = st.columns(4)
 
-        c1.metric(
-            "Total Locations",
-            total_locations
-        )
-
-        c2.metric(
-            "Average Temperature",
-            f"{average_temperature:.2f} °C"
-        )
-
-        c3.metric(
-            "Average Risk Score",
-            f"{average_risk:.2f}/100"
-        )
-
-        c4.metric(
-            "High-Risk Locations",
-            int(high_risk_locations)
-        )
+        c1.metric("Total Locations", total_locations)
+        c2.metric("Average Temperature", f"{average_temperature:.2f} °C")
+        c3.metric("Average Risk Score", f"{average_risk:.2f}/100")
+        c4.metric("High-Risk Locations", int(high_risk_locations))
 
         st.markdown("---")
         st.markdown("### Heat Risk Distribution")
 
-        risk_order = [
-            "Low",
-            "Moderate",
-            "High",
-            "Very High"
-        ]
+        risk_order = ["Low", "Moderate", "High", "Very High"]
 
         risk_counts = (
             df["risk_level"]
@@ -1073,7 +1041,6 @@ elif st.session_state.page == "Environmental Analysis":
         col1, col2 = st.columns(2)
 
         with col1:
-
             st.markdown("#### Locations by Risk Level")
             st.bar_chart(risk_counts)
 
@@ -1122,15 +1089,10 @@ elif st.session_state.page == "Environmental Analysis":
             mime="text/csv"
         )
 
-        st.success(
-            "Environmental heat risk analysis completed."
-        )
+        st.success("Environmental heat risk analysis completed.")
 
     except Exception as error:
-
-        st.error(
-            f"Unable to load heat risk analysis: {error}"
-        )
+        st.error(f"Unable to load heat risk analysis: {error}")
 
 
 # ==================================================
@@ -1190,21 +1152,13 @@ elif st.session_state.page == "Cooling Simulator":
         "shaded_corridor_km": corridor_after
     }
 
-    if st.button(
-        "Run Cooling Simulation",
-        type="primary"
-    ):
+    if st.button("Run Cooling Simulation", type="primary"):
 
         try:
 
-            result = simulate_cooling(
-                baseline,
-                proposed
-            )
+            result = simulate_cooling(baseline, proposed)
 
-            st.success(
-                "Cooling simulation completed successfully!"
-            )
+            st.success("Cooling simulation completed successfully!")
 
             tree = result["tree_plantation"]
             roofs = result["cool_roofs"]
@@ -1247,25 +1201,10 @@ elif st.session_state.page == "Cooling Simulator":
 
             c1, c2, c3, c4 = st.columns(4)
 
-            c1.metric(
-                "Tree Cooling",
-                f"{cooling['tree_cooling_c']:.2f} °C"
-            )
-
-            c2.metric(
-                "Roof Cooling",
-                f"{cooling['roof_cooling_c']:.2f} °C"
-            )
-
-            c3.metric(
-                "Corridor Cooling",
-                f"{cooling['corridor_cooling_c']:.2f} °C"
-            )
-
-            c4.metric(
-                "Total Estimated Cooling",
-                f"{cooling['total_estimated_cooling_c']:.2f} °C"
-            )
+            c1.metric("Tree Cooling", f"{cooling['tree_cooling_c']:.2f} °C")
+            c2.metric("Roof Cooling", f"{cooling['roof_cooling_c']:.2f} °C")
+            c3.metric("Corridor Cooling", f"{cooling['corridor_cooling_c']:.2f} °C")
+            c4.metric("Total Estimated Cooling", f"{cooling['total_estimated_cooling_c']:.2f} °C")
 
             st.caption(
                 "These are illustrative model estimates based on selected "
@@ -1274,10 +1213,7 @@ elif st.session_state.page == "Cooling Simulator":
             )
 
         except (ValueError, KeyError, TypeError) as error:
-
-            st.error(
-                f"Simulation error: {error}"
-            )
+            st.error(f"Simulation error: {error}")
 
 
 # ==================================================
@@ -1380,9 +1316,7 @@ elif st.session_state.page == "Recommendations":
 
         if not high_risk.empty:
 
-            st.error(
-                "Immediate attention recommended for these locations."
-            )
+            st.error("Immediate attention recommended for these locations.")
 
             st.dataframe(
                 high_risk[
@@ -1406,10 +1340,7 @@ elif st.session_state.page == "Recommendations":
             """)
 
         else:
-
-            st.info(
-                "No Very High Risk locations were identified."
-            )
+            st.info("No Very High Risk locations were identified.")
 
         st.markdown("#### High Risk Locations")
 
@@ -1437,10 +1368,7 @@ elif st.session_state.page == "Recommendations":
             """)
 
         else:
-
-            st.info(
-                "No High Risk locations were identified."
-            )
+            st.info("No High Risk locations were identified.")
 
         st.markdown("#### Moderate Risk Locations")
 
@@ -1454,10 +1382,7 @@ elif st.session_state.page == "Recommendations":
             """)
 
         else:
-
-            st.info(
-                "No Moderate Risk locations were identified."
-            )
+            st.info("No Moderate Risk locations were identified.")
 
         st.markdown("#### Low Risk Locations")
 
@@ -1471,10 +1396,7 @@ elif st.session_state.page == "Recommendations":
             """)
 
         else:
-
-            st.info(
-                "No Low Risk locations were identified."
-            )
+            st.info("No Low Risk locations were identified.")
 
     except Exception as error:
 
