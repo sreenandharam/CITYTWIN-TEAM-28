@@ -109,6 +109,34 @@ label,
 
 </style>
 """, unsafe_allow_html=True)
+/* FIX SIDEBAR NAVIGATION BLUR */
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    opacity: 1 !important;
+    filter: none !important;
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    filter: none !important;
+    font-weight: 500 !important;
+}
+
+/* REMOVE BLUR FROM NAVIGATION CONTAINER */
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [data-testid="stRadio"] * {
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+/* SIDEBAR BACKGROUND */
+[data-testid="stSidebar"] {
+    background-color: #143D2B !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
 
 
 # ==================================================
