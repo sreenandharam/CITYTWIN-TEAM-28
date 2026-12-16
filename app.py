@@ -29,7 +29,35 @@ st.set_page_config(
 # ==================================================
 
 st.markdown("""
-<style>
+<style>/* WHITE DATASET TABLES */
+[data-testid="stDataFrame"],
+[data-testid="stDataFrame"] > div,
+[data-testid="stTable"] {
+    background-color: #FFFFFF !important;
+    color: #26352B !important;
+}
+
+/* WHITE GRAPH BACKGROUNDS */
+[data-testid="stVegaLiteChart"],
+[data-testid="stVegaLiteChart"] > div,
+[data-testid="stArrowVegaLiteChart"],
+[data-testid="stAltairChart"],
+[data-testid="stChart"] {
+    background-color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+/* DATASET TEXT */
+[data-testid="stDataFrame"] * {
+    color: #26352B !important;
+}
+
+/* GRAPH TEXT */
+.vega-embed,
+.vega-embed canvas,
+.vega-embed svg {
+    background-color: #FFFFFF !important;
+}
 
 /* ================================================
    MAIN WEBSITE BACKGROUND
